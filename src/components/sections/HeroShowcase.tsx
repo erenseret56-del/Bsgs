@@ -95,3 +95,14 @@ export function HeroShowcase({
             {panorama}
             <div
               aria-hidden
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/45 via-navy/5 to-transparent"
+            />
+          </div>
+          <span className="absolute top-4 left-4 rounded-full bg-white/85 px-4 py-1.5 text-[10px] font-semibold tracking-[0.25em] text-navy uppercase backdrop-blur sm:top-6 sm:left-6 sm:text-[11px]">
+            Our Campus
+          </span>
+        </div>
+      </div>
+
+      {/* Postcards: side by side under the panorama on phones, hanging off its corners on larger screens */}
+      <div className="relative z-10 -mt-12 flex justify-between px-1 sm:static sm:mt-0 sm:block sm:px-0">
