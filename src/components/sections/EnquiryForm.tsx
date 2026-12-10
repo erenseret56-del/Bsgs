@@ -38,3 +38,23 @@ export function EnquiryForm() {
       });
       if (!res.ok) throw new Error();
       form.reset();
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  if (status === "success") {
+    return (
+      <div role="status" className="flex flex-col items-center py-10 text-center">
+        <CheckCircle2 className="size-14 text-gold" strokeWidth={1.5} aria-hidden />
+        <h3 className="mt-5 font-serif text-3xl font-semibold text-navy">Thank you!</h3>
+        <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink/65">
+          Your enquiry has been received. Our admissions team will get in touch with you soon.
+        </p>
+        <button type="button" onClick={() => setStatus("idle")} className="btn-outline mt-8">
+          Submit another enquiry
+        </button>
+      </div>
+    );
+  }
