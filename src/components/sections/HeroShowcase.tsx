@@ -84,3 +84,14 @@ export function HeroShowcase({
       window.removeEventListener("resize", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
+  }, []);
+
+  return (
+    <div ref={ref} className="show-stage relative mx-auto mt-14 max-w-6xl pb-16 sm:mt-16 sm:pb-24">
+      {/* Panorama (drop-shadow on the wrapper follows the curtain clip) */}
+      <div className="drop-shadow-[0_28px_36px_rgb(16_44_84/0.22)]">
+        <div className="show-pano relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem]">
+          <div className="show-pano-inner relative aspect-[4/3] sm:aspect-[21/9]">
+            {panorama}
+            <div
+              aria-hidden
