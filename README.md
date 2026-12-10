@@ -17,7 +17,8 @@ npm run start    # serve the production build
 ## Project structure
 
 ```
-public/assets/            Logo and (future) photographs
+public/assets/            Logo and logo icons
+src/assets/images/        Photographs (WebP, imported in site.ts)
 src/app/                  Layout, page, global styles, API routes
 src/app/api/enquiry/      Admission enquiry endpoint
 src/components/layout/    Navbar, Footer
@@ -33,9 +34,10 @@ Almost everything is edited in **`src/lib/site.ts`**:
 - **Contact details** — fill in `contact.address`, `phone`, `email`, `officeHours`.
 - **Google Map** — paste the embed `src` URL into `contact.mapEmbedUrl`.
 - **Social links** — fill in `socials`.
-- **Photos** — copy images into `public/assets/images/` and set their paths in
-  `images` (e.g. `hero.center: "/assets/images/campus.jpg"`). Any slot left as
-  `null` shows a styled placeholder.
+- **Photos** — put the new file in `src/assets/images/` (WebP/JPG, ≤ 1400px on
+  the long side) and change the matching import at the top of `site.ts`.
+  Set a slot to `null` to show a styled placeholder. Current photos are
+  Unsplash stock stand-ins — replace them with real school photos.
 - **Live domain** — set `site.url` for SEO metadata.
 
 ## Before launch
