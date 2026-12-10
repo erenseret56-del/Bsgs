@@ -67,3 +67,20 @@ export function Navbar() {
               <span
                 aria-hidden
                 className="absolute inset-x-3 -bottom-0.5 h-px origin-left scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100"
+              />
+            </a>
+          ))}
+          <a href="#admissions" className="btn-gold ml-4">
+            Enquire Now
+          </a>
+        </div>
+
+        <button
+          type="button"
+          className="inline-flex size-11 items-center justify-center rounded-full text-navy transition hover:bg-navy/5 xl:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? <X className="size-6" /> : <Menu className="size-6" />}
