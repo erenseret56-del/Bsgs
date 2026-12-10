@@ -17,3 +17,22 @@ type ImageSlotProps = {
   compact?: boolean;
 };
 
+/**
+ * Renders an optimised image when `src` is provided; otherwise an elegant,
+ * clearly identifiable placeholder. The parent controls size via `className`
+ * (e.g. an aspect-ratio utility).
+ */
+export function ImageSlot({
+  src,
+  alt,
+  label,
+  icon: Icon = ImageIcon,
+  className = "",
+  sizes = "(min-width: 1024px) 50vw, 100vw",
+  preload = false,
+  tone = "light",
+  compact = false,
+}: ImageSlotProps) {
+  const base = `relative overflow-hidden ${className}`;
+
+  if (src) {
