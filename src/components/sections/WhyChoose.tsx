@@ -47,3 +47,19 @@ export function WhyChoose() {
             >
               <span
                 aria-hidden
+                className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gold transition-transform duration-500 group-hover:scale-x-100"
+              />
+              <span className="flex size-14 items-center justify-center rounded-2xl bg-beige-light text-navy transition-colors duration-500 group-hover:bg-navy group-hover:text-gold">
+                <Icon className="size-6" strokeWidth={1.6} aria-hidden />
+              </span>
+              <h3 className="mt-6 font-serif text-2xl leading-tight font-semibold text-navy">
+                {title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink/65">{text}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
