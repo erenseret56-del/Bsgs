@@ -56,3 +56,22 @@ export const images = {
   hero: {
     center: null as string | null, // main campus photograph
     left: null as string | null,
+    right: null as string | null,
+  },
+  intro: null as string | null,
+  academics: {
+    primary: null as string | null,
+    middle: null as string | null,
+    secondary: null as string | null,
+  },
+  facilities: {
+    classrooms: null as string | null,
+    science: null as string | null,
+    library: null as string | null,
+    sports: null as string | null,
+    computer: null as string | null,
+    campus: null as string | null,
+  },
+  gallery: {
+    campus: null as string | null,
+    classrooms: null as string | null,
