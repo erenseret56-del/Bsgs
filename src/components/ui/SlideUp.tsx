@@ -44,3 +44,15 @@ export function SlideUp({ children, className = "", delay = 0 }: SlideUpProps) {
       stopReady();
       stopWatch();
     };
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      className={className}
+      style={{ "--slide-delay": `${delay}ms` } as React.CSSProperties}
+    >
+      {children}
+    </div>
+  );
+}
