@@ -33,3 +33,21 @@ const stages = [
     grades: "Grade range to be announced",
     text: "Focused academic preparation, critical thinking and guidance for the next steps ahead.",
   },
+];
+
+export function Academics() {
+  return (
+    <section id="academics" aria-labelledby="academics-title" className="section-y bg-white">
+      <div className="container-page">
+        <SectionHeading
+          id="academics-title"
+          eyebrow="Academics"
+          title="Building Strong Foundations for Tomorrow"
+          intro="A thoughtfully structured journey through each stage of learning. Curriculum details and class offerings will be shared soon."
+        />
+
+        <div className="mt-16 grid gap-8 md:grid-cols-3">
+          {stages.map(({ key, icon: Icon, stage, title, grades, text }, i) => (
+            <Reveal
+              key={key}
+              delay={i * 120}
