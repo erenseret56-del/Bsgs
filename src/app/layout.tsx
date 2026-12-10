@@ -38,3 +38,23 @@ export const metadata: Metadata = {
     description: site.description,
     siteName: site.name,
     images: [{ url: site.logo, alt: `${site.name} logo` }],
+  },
+  twitter: {
+    card: "summary",
+    title: site.name,
+    description: site.description,
+    images: [site.logo],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#102C54",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <body className="min-h-screen">{children}</body>
+    </html>
+  );
+}
