@@ -34,3 +34,20 @@ export function Admissions() {
                 <li key={title} className="flex gap-4">
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white/5 text-gold ring-1 ring-gold/30">
                     <Icon className="size-5" strokeWidth={1.6} aria-hidden />
+                  </span>
+                  <div>
+                    <p className="font-semibold text-white">
+                      <span className="mr-2 text-gold/80">0{i + 1}</span>
+                      {title}
+                    </p>
+                    <p className="mt-0.5 text-sm text-white/60">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <a href="#enquiry-form" className="btn-gold mt-10 lg:hidden">
+              Enquire About Admissions
+            </a>
+          </Reveal>
+
