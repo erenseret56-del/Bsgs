@@ -37,3 +37,22 @@ export function Facilities() {
           id="facilities-title"
           invert
           eyebrow="Facilities"
+          title="Spaces Designed for Learning"
+          intro="Our planned learning spaces. Photographs and details will be shared as each facility is completed."
+        />
+
+        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {facilities.map(({ key, icon: Icon, title, text }, i) => (
+            <Reveal
+              key={key}
+              delay={(i % 3) * 100}
+              as="article"
+              className="group overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] transition-colors duration-500 hover:border-gold/40"
+            >
+              <div className="overflow-hidden">
+                <ImageSlot
+                  src={images.facilities[key]}
+                  alt={title}
+                  label={title}
+                  icon={Icon}
+                  tone="dark"
