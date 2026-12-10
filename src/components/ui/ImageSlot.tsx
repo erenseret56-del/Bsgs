@@ -55,3 +55,22 @@ export function ImageSlot({
   return (
     <div
       role="img"
+      aria-label={`Image placeholder: ${label}`}
+      className={`${base} ${
+        dark ? "bg-navy-light" : "placeholder-pattern"
+      } flex items-center justify-center`}
+    >
+      {/* inner hairline frame */}
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-3 rounded-[inherit] border ${
+          dark ? "border-white/10" : "border-navy/10"
+        }`}
+      />
+      <div className="flex flex-col items-center gap-3 px-6 text-center">
+        <span
+          className={`flex size-12 items-center justify-center rounded-full ${
+            dark ? "bg-white/10 text-gold" : "bg-white text-gold shadow-sm"
+          }`}
+        >
+          <Icon className="size-5" strokeWidth={1.6} aria-hidden />
