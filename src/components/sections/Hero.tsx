@@ -76,3 +76,23 @@ export function Hero() {
             </span>
           </h1>
 
+          <div className="mt-6 flex items-center justify-center gap-4">
+            <span aria-hidden className="h-px w-10 bg-gold/60 sm:w-16" />
+            <Ornament />
+            <p className="font-serif text-xl text-navy-light italic sm:text-2xl">
+              {site.tagline}
+            </p>
+            <Ornament />
+            <span aria-hidden className="h-px w-10 bg-gold/60 sm:w-16" />
+          </div>
+
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-ink/65 sm:text-lg">
+            {site.description}
+          </p>
+
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
+            <a href="#about" className="btn-primary px-7 py-3.5">
+              Explore Our School
+              <ArrowRight className="size-4" aria-hidden />
+            </a>
+            <a href="#admissions" className="btn-outline bg-white/70 px-7 py-3.5">
