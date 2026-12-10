@@ -96,18 +96,18 @@ export const images = {
     secondary: acSecondaryImg as ImageSource,
   },
   facilities: {
-    classrooms: null as string | null,
-    science: null as string | null,
-    library: null as string | null,
-    sports: null as string | null,
-    computer: null as string | null,
-    campus: null as string | null,
+    classrooms: acMiddleImg as ImageSource,
+    science: faScienceImg as ImageSource,
+    library: faLibraryImg as ImageSource,
+    sports: faSportsImg as ImageSource,
+    computer: faComputerImg as ImageSource,
+    campus: faCampusImg as ImageSource,
   },
   gallery: {
-    campus: null as string | null,
-    classrooms: null as string | null,
-    activities: null as string | null,
-    events: null as string | null,
+    campus: gaCampusImg as ImageSource,
+    classrooms: gaClassroomsImg as ImageSource,
+    activities: gaActivitiesImg as ImageSource,
+    events: gaEventsImg as ImageSource,
   },
 };
 
