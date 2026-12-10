@@ -18,3 +18,23 @@ function validate(data: FormData): Errors {
 }
 
 export function EnquiryForm() {
+  const [status, setStatus] = useState<Status>("idle");
+  const [errors, setErrors] = useState<Errors>({});
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const found = validate(data);
+    setErrors(found);
+    if (Object.keys(found).length) return;
+
+    setStatus("submitting");
+    try {
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(data)),
+      });
+      if (!res.ok) throw new Error();
+      form.reset();
