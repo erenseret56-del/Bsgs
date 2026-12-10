@@ -91,3 +91,21 @@ export function Footer() {
             {socialItems.map(({ label, href, Icon }) => (
               <li key={label}>
                 {href ? (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="flex size-10 items-center justify-center rounded-full border border-white/15 transition hover:border-gold hover:bg-gold hover:text-white"
+                  >
+                    <Icon className="size-4" />
+                  </a>
+                ) : (
+                  <span
+                    title={`${label} — coming soon`}
+                    aria-label={`${label} (coming soon)`}
+                    className="flex size-10 items-center justify-center rounded-full border border-white/10 text-white/35"
+                  >
+                    <Icon className="size-4" />
+                  </span>
+                )}
