@@ -21,3 +21,15 @@ export function SlideUp({ children, className = "", delay = 0 }: SlideUpProps) {
 
   useEffect(() => {
     const el = ref.current;
+    if (!el) return;
+    el.classList.add("slide-up");
+    // Play only when in view AND the photo is fully loaded/decoded, so it
+    // never slides in blurry. Toggles so it rolls back and replays on return.
+    let inView = false;
+    let ready = false;
+    const apply = () => el.classList.toggle("is-visible", inView && ready);
+    const stopReady = onImagesReady(el, () => {
+      ready = true;
+      apply();
+    });
+    const stopWatch = watchInView(
