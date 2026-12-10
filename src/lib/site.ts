@@ -75,3 +75,22 @@ export const images = {
   gallery: {
     campus: null as string | null,
     classrooms: null as string | null,
+    activities: null as string | null,
+    events: null as string | null,
+  },
+};
+
+export const classOptions = [
+  "Pre-Primary",
+  "Grade 1",
+  "Grade 2",
+  "Grade 3",
+  "Grade 4",
+  "Grade 5",
+  "Grade 6",
+  "Grade 7",
+  "Grade 8",
+  "Grade 9",
+  "Grade 10",
+  "Not sure yet",
+] as const;
