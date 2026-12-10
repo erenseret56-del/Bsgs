@@ -14,3 +14,19 @@ const commitments = [
     title: "Holistic Development",
     text: "We aim to nurture the whole child — intellect, character, creativity, physical wellbeing and social skills.",
   },
+  {
+    icon: GraduationCap,
+    title: "Experienced Educators",
+    text: "We intend to build a team of dedicated, caring teachers who guide every learner with patience and expertise.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Safe Learning Environment",
+    text: "We are committed to a secure, inclusive and respectful campus where every child feels they belong.",
+  },
+];
+
+export function WhyChoose() {
+  return (
+    <section aria-labelledby="why-title" className="section-y bg-beige-light">
+      <div className="container-page">
