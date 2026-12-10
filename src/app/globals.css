@@ -75,3 +75,22 @@
 
 /* Subtle diagonal hatching used by image placeholders */
 @utility placeholder-pattern {
+  background-color: var(--color-beige-light);
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgb(16 44 84 / 0.035) 0 1px,
+    transparent 1px 14px
+  );
+}
+
+/* Scroll-reveal: elements start hidden only once JS marks them */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
