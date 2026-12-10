@@ -118,3 +118,23 @@ export function EnquiryForm() {
         <button type="submit" disabled={status === "submitting"} className="btn-primary w-full py-4 disabled:opacity-70">
           {status === "submitting" ? (
             <>
+              <Loader2 className="size-4 animate-spin" aria-hidden /> Sending…
+            </>
+          ) : (
+            <>
+              Submit Enquiry <Send className="size-4" aria-hidden />
+            </>
+          )}
+        </button>
+        {status === "error" && (
+          <p role="alert" className="mt-3 text-center text-sm text-red-700">
+            Something went wrong. Please try again in a moment.
+          </p>
+        )}
+        <p className="mt-4 text-center text-xs text-ink/45">
+          We respect your privacy. Your details are used only to respond to your enquiry.
+        </p>
+      </div>
+    </form>
+  );
+}
