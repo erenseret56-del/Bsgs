@@ -57,3 +57,22 @@ export function Contact() {
                         <p className="mt-1 font-medium text-navy">{value}</p>
                       )
                     ) : (
+                      <p className="mt-1 font-medium text-navy/45 italic">To be announced</p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+
+          <Reveal delay={120} className="min-h-[22rem] overflow-hidden rounded-3xl border border-navy/10 bg-white">
+            {contact.mapEmbedUrl ? (
+              <iframe
+                src={contact.mapEmbedUrl}
+                title={`Map showing the location of ${site.name}`}
+                className="h-full min-h-[22rem] w-full"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            ) : (
