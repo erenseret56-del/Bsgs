@@ -18,3 +18,23 @@ const body = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
+    default: `${site.name} (${site.shortName}) | ${site.tagline}`,
+    template: `%s | ${site.name}`,
+  },
+  description: site.description,
+  keywords: [
+    site.name,
+    site.shortName,
+    "school",
+    "admissions",
+    "primary school",
+    "secondary school",
+  ],
+  applicationName: site.name,
+  icons: { icon: site.logo, apple: site.logo },
+  openGraph: {
+    type: "website",
+    title: site.name,
+    description: site.description,
+    siteName: site.name,
+    images: [{ url: site.logo, alt: `${site.name} logo` }],
