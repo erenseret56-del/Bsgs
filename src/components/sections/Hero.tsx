@@ -37,3 +37,22 @@ function Ribbon({ children }: { children: React.ReactNode }) {
       <p className="relative z-10 flex items-center gap-2.5 bg-navy px-5 py-2 text-[10px] font-semibold tracking-[0.22em] whitespace-nowrap text-gold uppercase shadow-[0_8px_18px_-10px_rgb(16_44_84/0.6)] sm:gap-3 sm:px-8 sm:text-[11px] sm:tracking-[0.28em]">
         <span aria-hidden className="pointer-events-none absolute inset-[3px] border border-gold/40" />
         <span aria-hidden className="text-[8px]">✦</span>
+        {children}
+        <span aria-hidden className="text-[8px]">✦</span>
+      </p>
+    </div>
+  );
+}
+
+/**
+ * Centered "arch gallery" hero: ceremonial typography on top,
+ * three arched photo frames below (inspired by heritage school windows).
+ */
+export function Hero() {
+  return (
+    <section
+      id="home"
+      aria-labelledby="hero-title"
+      className="relative overflow-hidden bg-gradient-to-b from-beige-light from-55% to-white"
+    >
+      {/* Faint concentric rings behind the heading */}
