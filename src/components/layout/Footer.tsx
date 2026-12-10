@@ -109,3 +109,22 @@ export function Footer() {
                     <Icon className="size-4" />
                   </span>
                 )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="container-page flex flex-col items-center justify-between gap-2 py-6 text-xs text-white/50 sm:flex-row">
+          <p>
+            © <CurrentYear /> {site.name}. All rights reserved.
+          </p>
+          <a href="#home" className="hover:text-gold">
+            Back to top ↑
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
