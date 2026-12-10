@@ -32,3 +32,20 @@ export function Gallery() {
               <figure className="relative h-full overflow-hidden rounded-3xl">
                 <ImageSlot
                   src={images.gallery[key]}
+                  alt={`${label} at BSGS`}
+                  label={label}
+                  icon={icon}
+                  sizes="(min-width: 640px) 50vw, 100vw"
+                  className={`h-full w-full transition-transform duration-700 group-hover:scale-[1.03] ${ratio}`}
+                />
+                <figcaption className="absolute bottom-4 left-4 rounded-full bg-white/90 px-4 py-1.5 text-xs font-semibold tracking-wide text-navy shadow-sm backdrop-blur">
+                  {label}
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
