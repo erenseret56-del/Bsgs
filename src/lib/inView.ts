@@ -29,3 +29,14 @@ function pageTop(el: HTMLElement) {
   return y;
 }
 
+function check() {
+  frame = 0;
+  const vh = window.innerHeight;
+  const sy = window.scrollY;
+  for (const it of items) {
+    const top = pageTop(it.el) - sy;
+    const bottom = top + it.el.offsetHeight;
+    const inView = top < vh - it.bottomOffset && bottom > 0;
+    if (inView !== it.state) {
+      it.state = inView;
+      it.cb(inView);
