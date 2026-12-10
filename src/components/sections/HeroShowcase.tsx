@@ -20,3 +20,13 @@ const values = [
 ];
 
 /**
+ * Panorama + postcards hero showcase.
+ * Entrance (replays whenever it scrolls back into view):
+ *  1. panorama opens from the centre outward while the photo settles from a zoom
+ *  2. postcards drop in and tilt into place
+ *  3. navy values card rises in
+ * While scrolling: panorama slowly zooms out, postcards drift at different speeds.
+ */
+export function HeroShowcase({
+  panorama,
+  leftCard,
