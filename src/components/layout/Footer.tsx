@@ -54,3 +54,21 @@ export function Footer() {
               </li>
             ))}
           </ul>
+        </nav>
+
+        <div className="sm:col-span-2 lg:col-span-4">
+          <h3 className="text-xs font-semibold tracking-[0.25em] text-gold uppercase">
+            Get in touch
+          </h3>
+          <ul className="mt-5 space-y-4 text-sm">
+            <li className="flex gap-3">
+              <MapPin className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
+              <span>{contact.address ?? `School address — ${TBA}`}</span>
+            </li>
+            <li className="flex gap-3">
+              <Phone className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
+              {contact.phone ? (
+                <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="hover:text-gold">
+                  {contact.phone}
+                </a>
+              ) : (
