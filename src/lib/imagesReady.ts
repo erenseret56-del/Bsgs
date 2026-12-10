@@ -16,3 +16,12 @@ export function onImagesReady(el: HTMLElement, cb: () => void) {
         img.addEventListener("error", () => resolve(), { once: true });
       }
     });
+
+  Promise.all(imgs.map(ready)).then(() => {
+    if (!cancelled) cb();
+  });
+
+  return () => {
+    cancelled = true;
+  };
+}
