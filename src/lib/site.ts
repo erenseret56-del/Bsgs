@@ -83,11 +83,11 @@ export const socials = {
 export type ImageSource = StaticImageData | string | null;
 
 export const images = {
-  /** Three arched frames under the hero heading. */
+  /** Hero showcase: wide panorama + two portrait postcards. */
   hero: {
-    center: null as string | null, // main campus photograph
-    left: null as string | null,
-    right: null as string | null,
+    center: heroCampusImg as ImageSource,
+    left: heroClassroomsImg as ImageSource,
+    right: heroStudentsImg as ImageSource,
   },
   intro: null as string | null,
   academics: {
