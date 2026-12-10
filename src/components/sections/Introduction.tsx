@@ -32,3 +32,20 @@ export function Introduction() {
           <div
             aria-hidden
             className="absolute -top-4 -left-4 -z-10 size-32 rounded-3xl bg-beige"
+          />
+        </Reveal>
+
+        <div className="order-1 lg:order-2">
+          <Reveal>
+            <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-gold uppercase">
+              <span aria-hidden className="h-px w-8 bg-gold/60" />
+              About Us
+            </p>
+            <h2
+              id="about-title"
+              className="mt-4 font-serif text-4xl leading-[1.1] font-semibold text-navy sm:text-5xl"
+            >
+              A New Beginning.
+              <br />
+              <span className="text-gold-dark italic">A Brighter Future.</span>
+            </h2>
