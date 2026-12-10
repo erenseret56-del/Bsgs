@@ -56,3 +56,23 @@ export function Facilities() {
                   label={title}
                   icon={Icon}
                   tone="dark"
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="aspect-[16/10] transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="flex items-start gap-4 p-6">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-gold/40 text-gold">
+                  <Icon className="size-[18px]" strokeWidth={1.6} aria-hidden />
+                </span>
+                <div>
+                  <h3 className="font-serif text-xl font-semibold text-white">{title}</h3>
+                  <p className="mt-1 text-sm text-white/60">{text}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
