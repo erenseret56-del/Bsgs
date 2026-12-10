@@ -68,3 +68,21 @@ export function Academics() {
                 </p>
                 <h3 className="mt-2 font-serif text-[1.7rem] leading-tight font-semibold text-navy">
                   {title}
+                </h3>
+                <p className="mt-1 text-xs font-medium text-navy/50 italic">{grades}</p>
+                <p className="mt-4 flex-1 text-sm leading-relaxed text-ink/65">{text}</p>
+                <a
+                  href="#admissions"
+                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-navy transition-colors group-hover:text-gold-dark"
+                >
+                  Enquire for this stage
+                  <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+                </a>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
