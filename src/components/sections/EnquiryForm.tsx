@@ -58,3 +58,23 @@ export function EnquiryForm() {
       </div>
     );
   }
+
+  const fieldError = (name: keyof Errors) =>
+    errors[name] ? (
+      <p id={`${name}-error`} className="mt-1.5 text-xs text-red-700">
+        {errors[name]}
+      </p>
+    ) : null;
+
+  const aria = (name: keyof Errors) => ({
+    "aria-invalid": Boolean(errors[name]) || undefined,
+    "aria-describedby": errors[name] ? `${name}-error` : undefined,
+  });
+
+  return (
+    <form onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
+      <div className="sm:col-span-1">
+        <label htmlFor="parentName" className="mb-1.5 block text-sm font-medium text-navy">
+          Parent Name <span className="text-gold">*</span>
+        </label>
+        <input id="parentName" name="parentName" autoComplete="name" required className="field" placeholder="Full name" {...aria("parentName")} />
