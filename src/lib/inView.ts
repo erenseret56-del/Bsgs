@@ -50,3 +50,14 @@ function schedule() {
 
 export function watchInView(
   el: HTMLElement,
+  cb: (inView: boolean) => void,
+  bottomOffset = 40,
+) {
+  const item: Item = { el, cb, bottomOffset };
+  items.add(item);
+  if (items.size === 1) {
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+  }
+  schedule();
+
