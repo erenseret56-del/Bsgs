@@ -15,3 +15,20 @@ const items = [
   { key: "events" as const, label: "Events", icon: PartyPopper, span: "sm:col-span-2", ratio: "aspect-[16/9] sm:aspect-[21/9]" },
 ];
 
+export function Gallery() {
+  return (
+    <section id="gallery" aria-labelledby="gallery-title" className="section-y bg-white">
+      <div className="container-page">
+        <SectionHeading
+          id="gallery-title"
+          eyebrow="Gallery"
+          title="Moments at BSGS"
+          intro="Glimpses of our campus and school life will appear here as our story unfolds."
+        />
+
+        <div className="mt-16 grid gap-4 sm:grid-cols-4 sm:gap-5">
+          {items.map(({ key, label, icon, span, ratio }, i) => (
+            <Reveal key={key} delay={i * 90} className={`group ${span}`}>
+              <figure className="relative h-full overflow-hidden rounded-3xl">
+                <ImageSlot
+                  src={images.gallery[key]}
