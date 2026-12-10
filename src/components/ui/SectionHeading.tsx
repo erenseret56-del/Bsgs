@@ -16,3 +16,21 @@ export function SectionHeading({
   intro,
   align = "center",
   invert = false,
+  id,
+}: SectionHeadingProps) {
+  const centered = align === "center";
+  return (
+    <Reveal
+      className={`max-w-2xl ${centered ? "mx-auto text-center" : "text-left"}`}
+    >
+      <p
+        className={`flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-gold uppercase ${
+          centered ? "justify-center" : ""
+        }`}
+      >
+        <span aria-hidden className="h-px w-8 bg-gold/60" />
+        {eyebrow}
+        {centered && <span aria-hidden className="h-px w-8 bg-gold/60" />}
+      </p>
+      <h2
+        id={id}
