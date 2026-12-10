@@ -66,3 +66,20 @@ export function Introduction() {
               <Reveal
                 key={title}
                 delay={i * 120}
+                className="rounded-2xl border border-navy/10 bg-beige-light p-6 transition-shadow duration-300 hover:shadow-lg"
+              >
+                <span className="flex size-11 items-center justify-center rounded-full bg-navy text-gold">
+                  <Icon className="size-5" strokeWidth={1.7} aria-hidden />
+                </span>
+                <h3 className="mt-4 font-serif text-2xl font-semibold text-navy">
+                  {title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink/65">{text}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
