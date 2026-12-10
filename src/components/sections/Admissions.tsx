@@ -16,3 +16,21 @@ export function Admissions() {
           {/* Banner side */}
           <Reveal className="relative p-8 sm:p-12 lg:p-14">
             <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-24 size-72 rounded-full border border-gold/20" />
+            <div aria-hidden className="pointer-events-none absolute -bottom-12 -left-12 size-72 rounded-full border border-gold/10" />
+
+            <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-gold uppercase">
+              <span aria-hidden className="h-px w-8 bg-gold/60" />
+              Admissions
+            </p>
+            <h2 id="admissions-title" className="mt-4 font-serif text-4xl leading-[1.1] font-semibold text-white sm:text-5xl">
+              Give Your Child the <span className="text-gold italic">Right Start.</span>
+            </h2>
+            <p className="mt-5 max-w-md text-base leading-relaxed text-white/70">
+              Take the first step towards an inspiring educational journey with Bhavan Sashank Global School.
+            </p>
+
+            <ol className="relative mt-10 space-y-6">
+              {steps.map(({ icon: Icon, title, text }, i) => (
+                <li key={title} className="flex gap-4">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white/5 text-gold ring-1 ring-gold/30">
+                    <Icon className="size-5" strokeWidth={1.6} aria-hidden />
