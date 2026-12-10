@@ -70,10 +70,18 @@ export const socials = {
 };
 
 /**
- * Image slots. Drop real photographs into `public/assets/images/`
- * and set the path here (e.g. "/assets/images/campus.jpg").
- * While a value is `null`, a styled placeholder is rendered instead.
+ * Image slots.
+ * To replace a photo: put the new file in `src/assets/images/` (WebP or JPG,
+ * ideally ≤ 1400px on the long side) and change the matching import above.
+ * Importing (instead of a string path) lets Next.js add a blurred preview and
+ * serve optimised AVIF/WebP at the right size. Set a slot to `null` to show
+ * a styled placeholder instead.
+ *
+ * NOTE: current photos are free stock images from Unsplash (Unsplash License)
+ * used as stand-ins. Replace them with real BSGS photographs before launch.
  */
+export type ImageSource = StaticImageData | string | null;
+
 export const images = {
   /** Three arched frames under the hero heading. */
   hero: {
