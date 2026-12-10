@@ -74,3 +74,13 @@ export function HeroShowcase({
     if (!reduce) {
       update();
       window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+    }
+
+    return () => {
+      stopReady();
+      stopWatch();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
