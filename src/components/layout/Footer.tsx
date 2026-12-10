@@ -72,3 +72,22 @@ export function Footer() {
                   {contact.phone}
                 </a>
               ) : (
+                <span>Phone — {TBA}</span>
+              )}
+            </li>
+            <li className="flex gap-3">
+              <Mail className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
+              {contact.email ? (
+                <a href={`mailto:${contact.email}`} className="hover:text-gold">
+                  {contact.email}
+                </a>
+              ) : (
+                <span>Email — {TBA}</span>
+              )}
+            </li>
+          </ul>
+
+          <ul className="mt-7 flex gap-3" aria-label="Social media">
+            {socialItems.map(({ label, href, Icon }) => (
+              <li key={label}>
+                {href ? (
