@@ -9,3 +9,14 @@ type HeroShowcaseProps = {
   panorama: ReactNode;
   leftCard: ReactNode;
   leftCaption: string;
+  rightCard: ReactNode;
+  rightCaption: string;
+};
+
+const values = [
+  { icon: HeartHandshake, label: "Strong Values" },
+  { icon: Lightbulb, label: "Curiosity" },
+  { icon: ShieldCheck, label: "Care" },
+];
+
+/**
