@@ -40,3 +40,13 @@ function check() {
     if (inView !== it.state) {
       it.state = inView;
       it.cb(inView);
+    }
+  }
+}
+
+function schedule() {
+  if (!frame) frame = requestAnimationFrame(check);
+}
+
+export function watchInView(
+  el: HTMLElement,
