@@ -76,3 +76,23 @@ export function Contact() {
                 allowFullScreen
               />
             ) : (
+              <div
+                role="img"
+                aria-label="Map placeholder: location map coming soon"
+                className="placeholder-pattern flex h-full min-h-[22rem] flex-col items-center justify-center gap-3 p-8 text-center"
+              >
+                <span className="flex size-14 items-center justify-center rounded-full bg-white text-gold shadow-sm">
+                  <MapIcon className="size-6" strokeWidth={1.6} aria-hidden />
+                </span>
+                <p className="font-serif text-2xl font-semibold text-navy">Location Map</p>
+                <p className="max-w-xs text-sm text-ink/55">
+                  A Google Maps view of our campus will appear here once the address is confirmed.
+                </p>
+              </div>
+            )}
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
