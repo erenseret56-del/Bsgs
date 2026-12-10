@@ -106,3 +106,14 @@ export function HeroShowcase({
 
       {/* Postcards: side by side under the panorama on phones, hanging off its corners on larger screens */}
       <div className="relative z-10 -mt-12 flex justify-between px-1 sm:static sm:mt-0 sm:block sm:px-0">
+        <Postcard caption={leftCaption} className="show-card-left w-[45%] sm:absolute sm:bottom-2 sm:left-[-2.5%] sm:w-[19%]">
+          {leftCard}
+        </Postcard>
+        <Postcard caption={rightCaption} className="show-card-right w-[45%] sm:absolute sm:right-[-2.5%] sm:bottom-10 sm:w-[17%]">
+          {rightCard}
+        </Postcard>
+      </div>
+
+      {/* Values card */}
+      <div className="show-values relative z-20 mx-auto mt-8 w-full max-w-xl sm:absolute sm:bottom-6 sm:left-1/2 sm:mt-0 sm:w-[46%] sm:-translate-x-1/2">
+        <ul className="grid grid-cols-3 divide-x divide-white/10 rounded-2xl bg-navy px-2 py-5 shadow-[0_24px_48px_-20px_rgb(16_44_84/0.7)] ring-1 ring-gold/30 sm:py-6">
