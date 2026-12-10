@@ -115,3 +115,22 @@ export function Hero() {
 
           <div className="relative">
             {/* Gold outline arch behind the centre frame */}
+            <div
+              aria-hidden
+              className="absolute -inset-x-2.5 -top-2.5 bottom-0 rounded-t-full border border-gold/60 sm:-inset-x-4 sm:-top-4"
+            />
+            <ImageSlot
+              src={images.hero.center}
+              alt={`${site.name} campus`}
+              label="Campus Photograph"
+              icon={Building2}
+              preload
+              compact
+              sizes="(min-width: 1024px) 380px, 38vw"
+              className="aspect-[3/4] rounded-t-full border border-gold/25 bg-white shadow-[0_30px_60px_-28px_rgb(16_44_84/0.45)]"
+            />
+          </div>
+
+          <ImageSlot
+            src={images.hero.right}
+            alt={`Student life at ${site.name}`}
