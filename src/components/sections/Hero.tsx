@@ -1,6 +1,7 @@
 import { ArrowRight, Building2, Presentation, Users } from "lucide-react";
 import { images, site } from "@/lib/site";
 import { ImageSlot } from "@/components/ui/ImageSlot";
+import { HeroShowcase } from "./HeroShowcase";
 
 /** Small gold diamond used as a typographic ornament. */
 function Ornament() {
@@ -45,8 +46,8 @@ function Ribbon({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * Centered "arch gallery" hero: ceremonial typography on top,
- * three arched photo frames below (inspired by heritage school windows).
+ * Centered hero: ceremonial typography on top, then a wide campus
+ * panorama with two tilted postcards and a navy values card.
  */
 export function Hero() {
   return (
@@ -101,55 +102,49 @@ export function Hero() {
           </div>
         </div>
 
-        {/* ---------- Arch gallery ---------- */}
-        <div className="animate-fade-up relative mx-auto mt-14 grid max-w-5xl grid-cols-[1fr_1.35fr_1fr] items-end gap-3 [animation-delay:200ms] sm:mt-16 sm:gap-6">
-          <ImageSlot
-            src={images.hero.left}
-            alt={`Classrooms at ${site.name}`}
-            label="Classrooms"
-            icon={Presentation}
-            compact
-            sizes="(min-width: 1024px) 280px, 28vw"
-            className="aspect-[3/4] rounded-t-full border border-gold/25 bg-white shadow-[0_20px_40px_-24px_rgb(16_44_84/0.35)]"
-          />
-
-          <div className="relative">
-            {/* Gold outline arch behind the centre frame */}
-            <div
-              aria-hidden
-              className="absolute -inset-x-2.5 -top-2.5 bottom-0 rounded-t-full border border-gold/60 sm:-inset-x-4 sm:-top-4"
-            />
+        {/* ---------- Panorama + postcards showcase ---------- */}
+        <HeroShowcase
+          panorama={
             <ImageSlot
               src={images.hero.center}
               alt={`${site.name} campus`}
               label="Campus Photograph"
               icon={Building2}
               preload
-              compact
-              sizes="(min-width: 1024px) 380px, 38vw"
-              className="aspect-[3/4] rounded-t-full border border-gold/25 bg-white shadow-[0_30px_60px_-28px_rgb(16_44_84/0.45)]"
+              animate={false}
+              sizes="(min-width: 1280px) 1152px, 100vw"
+              className="h-full w-full"
             />
-          </div>
-
-          <ImageSlot
-            src={images.hero.right}
-            alt={`Student life at ${site.name}`}
-            label="Student Life"
-            icon={Users}
-            compact
-            sizes="(min-width: 1024px) 280px, 28vw"
-            className="aspect-[3/4] rounded-t-full border border-gold/25 bg-white shadow-[0_20px_40px_-24px_rgb(16_44_84/0.35)]"
-          />
-        </div>
-      </div>
-
-      {/* Ground line the arches stand on */}
-      <div className="container-page relative">
-        <div className="mx-auto flex max-w-5xl items-center gap-4 pt-0 pb-16 sm:pb-20">
-          <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-transparent to-gold/50" />
-          <Ornament />
-          <span aria-hidden className="h-px flex-1 bg-gradient-to-l from-transparent to-gold/50" />
-        </div>
+          }
+          leftCaption="Classrooms"
+          leftCard={
+            <ImageSlot
+              src={images.hero.left}
+              alt={`Classrooms at ${site.name}`}
+              label="Classrooms"
+              icon={Presentation}
+              compact
+              eager
+              animate={false}
+              sizes="(min-width: 640px) 240px, 45vw"
+              className="aspect-[3/4]"
+            />
+          }
+          rightCaption="Student Life"
+          rightCard={
+            <ImageSlot
+              src={images.hero.right}
+              alt={`Student life at ${site.name}`}
+              label="Student Life"
+              icon={Users}
+              compact
+              eager
+              animate={false}
+              sizes="(min-width: 640px) 220px, 45vw"
+              className="aspect-[3/4]"
+            />
+          }
+        />
       </div>
     </section>
   );
