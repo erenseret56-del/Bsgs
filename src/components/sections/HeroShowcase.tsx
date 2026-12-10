@@ -63,3 +63,14 @@ export function HeroShowcase({
     let frame = 0;
     const update = () => {
       frame = 0;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))) - 0.5;
+      el.style.setProperty("--p", p.toFixed(4));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    if (!reduce) {
+      update();
+      window.addEventListener("scroll", onScroll, { passive: true });
