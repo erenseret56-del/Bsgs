@@ -134,3 +134,23 @@ export function Hero() {
           <ImageSlot
             src={images.hero.right}
             alt={`Student life at ${site.name}`}
+            label="Student Life"
+            icon={Users}
+            compact
+            sizes="(min-width: 1024px) 280px, 28vw"
+            className="aspect-[3/4] rounded-t-full border border-gold/25 bg-white shadow-[0_20px_40px_-24px_rgb(16_44_84/0.35)]"
+          />
+        </div>
+      </div>
+
+      {/* Ground line the arches stand on */}
+      <div className="container-page relative">
+        <div className="mx-auto flex max-w-5xl items-center gap-4 pt-0 pb-16 sm:pb-20">
+          <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-transparent to-gold/50" />
+          <Ornament />
+          <span aria-hidden className="h-px flex-1 bg-gradient-to-l from-transparent to-gold/50" />
+        </div>
+      </div>
+    </section>
+  );
+}
