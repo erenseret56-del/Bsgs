@@ -41,3 +41,14 @@ export function HeroShowcase({
     if (!el) return;
     el.classList.add("show-armed");
 
+    // Open only when in view AND all three photos are loaded (no blurry frames).
+    let inView = false;
+    let ready = false;
+    const apply = () => el.classList.toggle("is-open", inView && ready);
+    const stopReady = onImagesReady(el, () => {
+      ready = true;
+      apply();
+    });
+    const stopWatch = watchInView(
+      el,
+      (v) => {
