@@ -74,3 +74,22 @@ export function ImageSlot({
           }`}
         >
           <Icon className="size-5" strokeWidth={1.6} aria-hidden />
+        </span>
+        <span
+          className={`font-serif text-lg font-semibold ${compact ? "hidden sm:block" : ""} ${
+            dark ? "text-white" : "text-navy"
+          }`}
+        >
+          {label}
+        </span>
+        <span
+          className={`text-[11px] font-medium tracking-[0.18em] uppercase ${compact ? "hidden sm:block" : ""} ${
+            dark ? "text-white/50" : "text-navy/45"
+          }`}
+        >
+          Photograph coming soon
+        </span>
+      </div>
+    </div>
+  );
+}
