@@ -30,3 +30,14 @@ const values = [
 export function HeroShowcase({
   panorama,
   leftCard,
+  leftCaption,
+  rightCard,
+  rightCaption,
+}: HeroShowcaseProps) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.classList.add("show-armed");
+
