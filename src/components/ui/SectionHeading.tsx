@@ -34,3 +34,21 @@ export function SectionHeading({
       </p>
       <h2
         id={id}
+        className={`mt-4 font-serif text-4xl leading-[1.1] font-semibold sm:text-5xl ${
+          invert ? "text-white" : "text-navy"
+        }`}
+      >
+        {title}
+      </h2>
+      {intro && (
+        <p
+          className={`mt-5 text-base leading-relaxed sm:text-lg ${
+            invert ? "text-white/70" : "text-ink/65"
+          }`}
+        >
+          {intro}
+        </p>
+      )}
+    </Reveal>
+  );
+}
