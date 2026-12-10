@@ -9,10 +9,10 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
  * `images.gallery` inside src/lib/site.ts. Add more entries here as needed.
  */
 const items = [
-  { key: "campus" as const, label: "Campus", icon: Building2, span: "sm:col-span-2 sm:row-span-2", ratio: "aspect-square sm:aspect-auto" },
-  { key: "classrooms" as const, label: "Classrooms", icon: Presentation, span: "", ratio: "aspect-[4/3]" },
-  { key: "activities" as const, label: "Activities", icon: Palette, span: "", ratio: "aspect-[4/3]" },
-  { key: "events" as const, label: "Events", icon: PartyPopper, span: "sm:col-span-2", ratio: "aspect-[16/9] sm:aspect-[21/9]" },
+  { key: "campus" as const, label: "Campus", icon: Building2, delay: 0, span: "sm:col-span-2 sm:row-span-2", ratio: "aspect-square sm:aspect-auto" },
+  { key: "classrooms" as const, label: "Classrooms", icon: Presentation, delay: 160, span: "", ratio: "aspect-[4/3]" },
+  { key: "activities" as const, label: "Activities", icon: Palette, delay: 320, span: "", ratio: "aspect-[4/3]" },
+  { key: "events" as const, label: "Events", icon: PartyPopper, delay: 220, span: "sm:col-span-2", ratio: "aspect-[16/9] sm:aspect-[21/9]" },
 ];
 
 export function Gallery() {
@@ -27,7 +27,7 @@ export function Gallery() {
         />
 
         <div className="mt-16 grid gap-4 sm:grid-cols-4 sm:gap-5">
-          {items.map(({ key, label, icon, span, ratio }, i) => (
+          {items.map(({ key, label, icon, delay, span, ratio }, i) => (
             <Reveal key={key} delay={i * 90} className={`group ${span}`}>
               <figure className="relative h-full overflow-hidden rounded-3xl">
                 <ImageSlot
@@ -36,6 +36,7 @@ export function Gallery() {
                   label={label}
                   icon={icon}
                   sizes="(min-width: 640px) 50vw, 100vw"
+                  delay={delay}
                   className={`h-full w-full transition-transform duration-700 group-hover:scale-[1.03] ${ratio}`}
                 />
                 <figcaption className="absolute bottom-4 left-4 rounded-full bg-white/90 px-4 py-1.5 text-xs font-semibold tracking-wide text-navy shadow-sm backdrop-blur">
