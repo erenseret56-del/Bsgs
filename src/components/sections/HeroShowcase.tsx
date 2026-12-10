@@ -127,3 +127,14 @@ export function HeroShowcase({
       </div>
     </div>
   );
+}
+
+function Postcard({
+  caption,
+  className = "",
+  children,
+}: {
+  caption: string;
+  className?: string;
+  children: ReactNode;
+}) {
