@@ -117,3 +117,13 @@ export function HeroShowcase({
       {/* Values card */}
       <div className="show-values relative z-20 mx-auto mt-8 w-full max-w-xl sm:absolute sm:bottom-6 sm:left-1/2 sm:mt-0 sm:w-[46%] sm:-translate-x-1/2">
         <ul className="grid grid-cols-3 divide-x divide-white/10 rounded-2xl bg-navy px-2 py-5 shadow-[0_24px_48px_-20px_rgb(16_44_84/0.7)] ring-1 ring-gold/30 sm:py-6">
+          {values.map(({ icon: Icon, label }) => (
+            <li key={label} className="flex flex-col items-center gap-2 px-2 text-center">
+              <Icon className="size-5 text-gold sm:size-6" strokeWidth={1.6} aria-hidden />
+              <span className="font-serif text-base leading-tight text-white sm:text-lg">{label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
