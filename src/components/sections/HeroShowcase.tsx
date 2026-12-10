@@ -52,3 +52,14 @@ export function HeroShowcase({
     const stopWatch = watchInView(
       el,
       (v) => {
+        inView = v;
+        apply();
+      },
+      80,
+    );
+
+    // Scroll progress --p: -0.5 (stage below viewport) → 0.5 (stage above).
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
