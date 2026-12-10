@@ -138,3 +138,14 @@ function Postcard({
   className?: string;
   children: ReactNode;
 }) {
+  return (
+    <figure className={`show-card ${className}`}>
+      <div className="show-card-drift bg-white p-2 pb-0 shadow-[0_24px_40px_-18px_rgb(16_44_84/0.45)] ring-1 ring-navy/5 sm:p-2.5 sm:pb-0">
+        <div className="overflow-hidden">{children}</div>
+        <figcaption className="py-2 text-center font-serif text-base text-navy italic sm:py-3 sm:text-lg">
+          {caption}
+        </figcaption>
+      </div>
+    </figure>
+  );
+}
