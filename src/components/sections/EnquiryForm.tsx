@@ -98,3 +98,23 @@ export function EnquiryForm() {
       </div>
 
       <div className="sm:col-span-1">
+        <label htmlFor="classInterested" className="mb-1.5 block text-sm font-medium text-navy">
+          Class Interested In <span className="text-gold">*</span>
+        </label>
+        <select id="classInterested" name="classInterested" required defaultValue="" className="field appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23102C54%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:16px] bg-[right_1rem_center] bg-no-repeat pr-10" {...aria("classInterested")}>
+          <option value="" disabled>
+            Select a class
+          </option>
+          {classOptions.map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </select>
+        {fieldError("classInterested")}
+      </div>
+
+      <div className="sm:col-span-2">
+        <button type="submit" disabled={status === "submitting"} className="btn-primary w-full py-4 disabled:opacity-70">
+          {status === "submitting" ? (
+            <>
