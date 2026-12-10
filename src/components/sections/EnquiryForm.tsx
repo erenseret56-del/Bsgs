@@ -78,3 +78,23 @@ export function EnquiryForm() {
           Parent Name <span className="text-gold">*</span>
         </label>
         <input id="parentName" name="parentName" autoComplete="name" required className="field" placeholder="Full name" {...aria("parentName")} />
+        {fieldError("parentName")}
+      </div>
+
+      <div className="sm:col-span-1">
+        <label htmlFor="studentName" className="mb-1.5 block text-sm font-medium text-navy">
+          Student Name <span className="text-gold">*</span>
+        </label>
+        <input id="studentName" name="studentName" required className="field" placeholder="Child's full name" {...aria("studentName")} />
+        {fieldError("studentName")}
+      </div>
+
+      <div className="sm:col-span-1">
+        <label htmlFor="phone" className="mb-1.5 block text-sm font-medium text-navy">
+          Phone Number <span className="text-gold">*</span>
+        </label>
+        <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" required className="field" placeholder="Mobile number" {...aria("phone")} />
+        {fieldError("phone")}
+      </div>
+
+      <div className="sm:col-span-1">
