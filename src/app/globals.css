@@ -96,6 +96,130 @@
   transform: none;
 }
 
+/* Image slide-up: frame rises, picture unveils bottom → top, then settles */
+.slide-up {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  transform: translateY(90px);
+  transition:
+    transform 1.2s var(--ease-out) var(--slide-delay, 0ms),
+    opacity 0.9s ease var(--slide-delay, 0ms);
+}
+.slide-up .slide-inner {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.3s var(--ease-out) calc(var(--slide-delay, 0ms) + 80ms);
+}
+.slide-up .slide-inner img {
+  transform: scale(1.18);
+  transition: transform 1.9s var(--ease-out) var(--slide-delay, 0ms);
+}
+.slide-up.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.slide-up.is-visible .slide-inner {
+  clip-path: inset(0 0 0 0);
+}
+.slide-up.is-visible .slide-inner img {
+  transform: none;
+}
+
+/* ---------- Hero "Panorama + postcards" ---------- */
+.show-stage {
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Continuous scroll effects (no transition — they follow the scroll) */
+.show-stage .show-pano img {
+  /* slow zoom-out as you scroll down: 1.12 → 1.0 */
+  transform: scale(calc(1.06 - var(--p, 0) * 0.12));
+}
+.show-card-left .show-card-drift {
+  translate: 0 calc(var(--p, 0) * -50px);
+}
+.show-card-right .show-card-drift {
+  translate: 0 calc(var(--p, 0) * -90px);
+}
+
+/* Resting tilt of the postcards */
+.show-card-left {
+  rotate: -5deg;
+}
+.show-card-right {
+  rotate: 4deg;
+}
+
+/* Entrance transitions */
+.show-pano {
+  clip-path: inset(0 0 0 0 round 2.25rem);
+  transition: clip-path 1.4s var(--ease-expo);
+}
+.show-pano-inner {
+  transition: transform 1.8s var(--ease-expo);
+}
+.show-card {
+  transition:
+    transform 1.1s var(--ease-expo),
+    opacity 0.6s ease,
+    rotate 1.1s var(--ease-expo);
+}
+.show-card-left {
+  transition-delay: 650ms;
+}
+.show-card-right {
+  transition-delay: 820ms;
+}
+.show-values {
+  transition:
+    transform 1s var(--ease-expo) 1000ms,
+    opacity 0.6s ease 1000ms;
+}
+
+/* Hidden state — only once JS has armed the stage */
+.show-armed:not(.is-open) .show-pano {
+  clip-path: inset(0 50% 0 50% round 2.25rem);
+}
+.show-armed:not(.is-open) .show-pano-inner {
+  transform: scale(1.25);
+}
+.show-armed:not(.is-open) .show-card {
+  opacity: 0;
+  transform: translateY(80px);
+  rotate: 0deg;
+}
+.show-armed:not(.is-open) .show-values {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .show-stage .show-pano img,
+  .show-armed .show-pano-inner,
+  .show-armed .show-card,
+  .show-armed .show-values {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .show-armed .show-pano {
+    clip-path: none !important;
+  }
+  .show-card-drift {
+    translate: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-up,
+  .slide-up.is-visible,
+  .slide-up .slide-inner,
+  .slide-up .slide-inner img {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
