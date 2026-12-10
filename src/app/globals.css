@@ -56,3 +56,22 @@
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-300;
 }
+
+@utility btn-primary {
+  @apply btn bg-navy text-white shadow-sm hover:bg-navy-light hover:shadow-md;
+}
+
+@utility btn-gold {
+  @apply btn bg-gold text-white shadow-sm hover:bg-gold-dark hover:shadow-md;
+}
+
+@utility btn-outline {
+  @apply btn border border-navy/25 text-navy hover:border-navy hover:bg-navy hover:text-white;
+}
+
+@utility field {
+  @apply w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink/40 transition focus:border-gold focus:ring-2 focus:ring-gold/25 focus:outline-none;
+}
+
+/* Subtle diagonal hatching used by image placeholders */
+@utility placeholder-pattern {
