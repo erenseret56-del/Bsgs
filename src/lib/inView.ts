@@ -8,3 +8,14 @@
  * watched elements.
  */
 
+type Item = {
+  el: HTMLElement;
+  cb: (inView: boolean) => void;
+  /** Pixels the element must be inside the bottom edge before it counts. */
+  bottomOffset: number;
+  state?: boolean;
+};
+
+const items = new Set<Item>();
+let frame = 0;
+
