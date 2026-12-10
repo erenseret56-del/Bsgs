@@ -37,3 +37,23 @@ export function Contact() {
           <Reveal as="address" className="not-italic">
             <ul className="grid gap-4">
               {rows.map(({ icon: Icon, label, value, href }) => (
+                <li
+                  key={label}
+                  className="flex items-start gap-5 rounded-2xl border border-navy/8 bg-white p-6 transition-shadow hover:shadow-md"
+                >
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-navy text-gold">
+                    <Icon className="size-5" strokeWidth={1.7} aria-hidden />
+                  </span>
+                  <div>
+                    <p className="text-[11px] font-semibold tracking-[0.22em] text-gold uppercase">
+                      {label}
+                    </p>
+                    {value ? (
+                      href ? (
+                        <a href={href} className="mt-1 block font-medium text-navy hover:text-gold-dark">
+                          {value}
+                        </a>
+                      ) : (
+                        <p className="mt-1 font-medium text-navy">{value}</p>
+                      )
+                    ) : (
