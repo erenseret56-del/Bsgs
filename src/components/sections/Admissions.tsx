@@ -51,3 +51,21 @@ export function Admissions() {
             </a>
           </Reveal>
 
+          {/* Form side */}
+          <div className="bg-beige p-3 sm:p-5 lg:p-6">
+            <div id="enquiry-form" className="h-full rounded-[1.75rem] bg-white p-7 sm:p-10">
+              <p className="text-[11px] font-semibold tracking-[0.25em] text-gold uppercase">
+                Enquire About Admissions
+              </p>
+              <h3 className="mt-2 font-serif text-3xl font-semibold text-navy">Admission Enquiry Form</h3>
+              <p className="mt-2 mb-8 text-sm text-ink/60">
+                Share a few details and our team will reach out to you.
+              </p>
+              <EnquiryForm />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
