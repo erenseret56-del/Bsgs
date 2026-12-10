@@ -102,3 +102,20 @@ export function Navbar() {
                 className="flex items-center justify-between border-b border-navy/5 py-4 font-serif text-2xl font-semibold text-navy transition-colors hover:text-gold"
               >
                 {link.label}
+              </a>
+            </li>
+          ))}
+          <li className="pt-8">
+            <a
+              href="#admissions"
+              onClick={() => setOpen(false)}
+              className="btn-gold w-full py-4"
+            >
+              Enquire Now
+            </a>
+          </li>
+        </ul>
+      </div>
+    </header>
+  );
+}
