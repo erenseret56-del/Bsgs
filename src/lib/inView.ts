@@ -19,3 +19,13 @@ type Item = {
 const items = new Set<Item>();
 let frame = 0;
 
+function pageTop(el: HTMLElement) {
+  let y = 0;
+  let node: HTMLElement | null = el;
+  while (node) {
+    y += node.offsetTop;
+    node = node.offsetParent as HTMLElement | null;
+  }
+  return y;
+}
+
