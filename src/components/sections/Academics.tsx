@@ -51,3 +51,20 @@ export function Academics() {
             <Reveal
               key={key}
               delay={i * 120}
+              as="article"
+              className="group flex flex-col overflow-hidden rounded-3xl border border-navy/10 bg-white transition-shadow duration-500 hover:shadow-[0_24px_48px_-24px_rgb(16_44_84/0.35)]"
+            >
+              <ImageSlot
+                src={images.academics[key]}
+                alt={title}
+                label={title}
+                icon={Icon}
+                sizes="(min-width: 768px) 33vw, 100vw"
+                className="aspect-[16/11]"
+              />
+              <div className="flex flex-1 flex-col p-7">
+                <p className="text-[11px] font-semibold tracking-[0.25em] text-gold uppercase">
+                  {stage}
+                </p>
+                <h3 className="mt-2 font-serif text-[1.7rem] leading-tight font-semibold text-navy">
+                  {title}
