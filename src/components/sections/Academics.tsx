@@ -60,6 +60,7 @@ export function Academics() {
                 label={title}
                 icon={Icon}
                 sizes="(min-width: 768px) 33vw, 100vw"
+                delay={i * 160}
                 className="aspect-[16/11]"
               />
               <div className="flex flex-1 flex-col p-7">
