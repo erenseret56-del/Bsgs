@@ -49,3 +49,20 @@ export function Introduction() {
               <br />
               <span className="text-gold-dark italic">A Brighter Future.</span>
             </h2>
+            <p className="mt-6 text-base leading-relaxed text-ink/70 sm:text-lg">
+              {site.name} is a new educational institution founded with a
+              simple belief: every child deserves an environment where they feel
+              known, supported and inspired to do their best.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-ink/70">
+              As we open our doors, we are building a school community rooted
+              in strong values, thoughtful teaching and genuine partnership with
+              families — laying the foundations for a lifetime of learning.
+            </p>
+          </Reveal>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+            {pillars.map(({ icon: Icon, title, text }, i) => (
+              <Reveal
+                key={title}
+                delay={i * 120}
