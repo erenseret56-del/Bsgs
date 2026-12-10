@@ -1,5 +1,6 @@
 "use client";
 
+import { watchInView } from "@/lib/inView";
 import { useEffect, useRef, type ElementType, type ReactNode } from "react";
 
 type RevealProps = {
@@ -23,17 +24,10 @@ export function Reveal({
     const el = ref.current;
     if (!el) return;
     el.classList.add("reveal");
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add("is-visible");
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
+    // Toggle so the animation rolls back when the element leaves the
+    // screen and plays again when it returns.
+    const stop = watchInView(el, (inView) => el.classList.toggle("is-visible", inView), 40);
+    return stop;
   }, []);
 
   return (
