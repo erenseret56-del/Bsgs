@@ -30,3 +30,20 @@ export function WhyChoose() {
   return (
     <section aria-labelledby="why-title" className="section-y bg-beige-light">
       <div className="container-page">
+        <SectionHeading
+          id="why-title"
+          eyebrow="Why Choose BSGS?"
+          title="Our Commitments to Every Child"
+          intro="The promises that will guide how we teach, care and grow together as a school community."
+        />
+
+        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {commitments.map(({ icon: Icon, title, text }, i) => (
+            <Reveal
+              key={title}
+              delay={i * 100}
+              as="article"
+              className="group relative overflow-hidden rounded-3xl border border-navy/8 bg-white p-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-gold/40 hover:shadow-[0_24px_48px_-24px_rgb(16_44_84/0.35)]"
+            >
+              <span
+                aria-hidden
