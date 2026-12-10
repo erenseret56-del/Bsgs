@@ -89,11 +89,11 @@ export const images = {
     left: heroClassroomsImg as ImageSource,
     right: heroStudentsImg as ImageSource,
   },
-  intro: null as string | null,
+  intro: introImg as ImageSource,
   academics: {
-    primary: null as string | null,
-    middle: null as string | null,
-    secondary: null as string | null,
+    primary: acPrimaryImg as ImageSource,
+    middle: faClassroomsImg as ImageSource,
+    secondary: acSecondaryImg as ImageSource,
   },
   facilities: {
     classrooms: null as string | null,
