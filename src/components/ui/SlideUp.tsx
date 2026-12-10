@@ -33,3 +33,14 @@ export function SlideUp({ children, className = "", delay = 0 }: SlideUpProps) {
       apply();
     });
     const stopWatch = watchInView(
+      el,
+      (v) => {
+        inView = v;
+        apply();
+      },
+      60,
+    );
+    return () => {
+      stopReady();
+      stopWatch();
+    };
