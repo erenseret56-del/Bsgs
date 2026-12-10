@@ -31,19 +31,19 @@ export const metadata: Metadata = {
     "secondary school",
   ],
   applicationName: site.name,
-  icons: { icon: site.logo, apple: site.logo },
+  icons: { icon: site.icon, apple: site.appleIcon },
   openGraph: {
     type: "website",
     title: site.name,
     description: site.description,
     siteName: site.name,
-    images: [{ url: site.logo, alt: `${site.name} logo` }],
+    images: [{ url: site.shareImage, width: 512, height: 512, alt: `${site.name} logo` }],
   },
   twitter: {
     card: "summary",
     title: site.name,
     description: site.description,
-    images: [site.logo],
+    images: [site.shareImage],
   },
 };
 
