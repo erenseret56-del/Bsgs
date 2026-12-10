@@ -36,3 +36,22 @@ export function ImageSlot({
   const base = `relative overflow-hidden ${className}`;
 
   if (src) {
+    return (
+      <div className={base}>
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes={sizes}
+          preload={preload}
+          className="object-cover"
+        />
+      </div>
+    );
+  }
+
+  const dark = tone === "dark";
+
+  return (
+    <div
+      role="img"
