@@ -35,3 +35,22 @@ export function Footer() {
               </p>
             </div>
           </div>
+          <p className="mt-6 font-serif text-xl text-beige italic">{site.tagline}</p>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/60">
+            {site.description}
+          </p>
+        </div>
+
+        <nav aria-label="Footer" className="lg:col-span-3">
+          <h3 className="text-xs font-semibold tracking-[0.25em] text-gold uppercase">
+            Explore
+          </h3>
+          <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm lg:grid-cols-1">
+            {navLinks.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="transition-colors hover:text-gold">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
