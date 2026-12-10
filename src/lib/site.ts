@@ -36,3 +36,23 @@ export const contact = {
   officeHours: null as string | null, // e.g. "Mon – Sat, 9:00 AM – 4:00 PM"
   /** Paste the `src` URL from Google Maps → Share → Embed a map. */
   mapEmbedUrl: null as string | null,
+};
+
+/** Social profiles — add URLs when accounts are created. */
+export const socials = {
+  facebook: null as string | null,
+  instagram: null as string | null,
+  youtube: null as string | null,
+  linkedin: null as string | null,
+};
+
+/**
+ * Image slots. Drop real photographs into `public/assets/images/`
+ * and set the path here (e.g. "/assets/images/campus.jpg").
+ * While a value is `null`, a styled placeholder is rendered instead.
+ */
+export const images = {
+  /** Three arched frames under the hero heading. */
+  hero: {
+    center: null as string | null, // main campus photograph
+    left: null as string | null,
