@@ -61,3 +61,13 @@ export function watchInView(
   }
   schedule();
 
+  return () => {
+    items.delete(item);
+    if (items.size === 0) {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+    }
+  };
+}
