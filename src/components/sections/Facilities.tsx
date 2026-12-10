@@ -56,6 +56,7 @@ export function Facilities() {
                   label={title}
                   icon={Icon}
                   tone="dark"
+                  delay={(i % 3) * 160 + Math.floor(i / 3) * 80}
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   className="aspect-[16/10] transition-transform duration-700 group-hover:scale-[1.03]"
                 />
