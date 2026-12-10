@@ -84,3 +84,21 @@ export function Navbar() {
           onClick={() => setOpen((v) => !v)}
         >
           {open ? <X className="size-6" /> : <Menu className="size-6" />}
+        </button>
+      </nav>
+
+      {/* Mobile menu */}
+      <div
+        id="mobile-menu"
+        hidden={!open}
+        className="h-[calc(100dvh-5rem)] overflow-y-auto border-t border-navy/10 bg-white xl:hidden"
+      >
+        <ul className="container-page flex flex-col py-6">
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="flex items-center justify-between border-b border-navy/5 py-4 font-serif text-2xl font-semibold text-navy transition-colors hover:text-gold"
+              >
+                {link.label}
