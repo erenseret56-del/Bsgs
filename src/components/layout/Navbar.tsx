@@ -50,3 +50,20 @@ export function Navbar() {
             <span className="truncate font-serif text-lg font-bold text-navy sm:text-xl">
               {site.name}
             </span>
+            <span className="text-[10px] font-semibold tracking-[0.3em] text-gold">
+              {site.shortName}
+            </span>
+          </span>
+        </a>
+
+        <div className="hidden items-center gap-1 xl:flex">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="group relative px-3 py-2 text-sm font-medium text-navy/80 transition-colors hover:text-navy"
+            >
+              {link.label}
+              <span
+                aria-hidden
+                className="absolute inset-x-3 -bottom-0.5 h-px origin-left scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100"
