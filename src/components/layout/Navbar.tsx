@@ -33,3 +33,20 @@ export function Navbar() {
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled || open
           ? "border-b border-navy/10 bg-white/95 shadow-[0_6px_24px_-12px_rgb(16_44_84/0.25)] backdrop-blur"
+          : "border-b border-transparent bg-beige-light"
+      }`}
+    >
+      <nav
+        aria-label="Primary"
+        className="container-page flex h-20 items-center justify-between gap-6"
+      >
+        <a
+          href="#home"
+          className="flex min-w-0 items-center gap-3"
+          onClick={() => setOpen(false)}
+        >
+          <Logo size={52} preload />
+          <span className="flex min-w-0 flex-col leading-tight">
+            <span className="truncate font-serif text-lg font-bold text-navy sm:text-xl">
+              {site.name}
+            </span>
