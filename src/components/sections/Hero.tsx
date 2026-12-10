@@ -96,3 +96,22 @@ export function Hero() {
               <ArrowRight className="size-4" aria-hidden />
             </a>
             <a href="#admissions" className="btn-outline bg-white/70 px-7 py-3.5">
+              Admission Enquiry
+            </a>
+          </div>
+        </div>
+
+        {/* ---------- Arch gallery ---------- */}
+        <div className="animate-fade-up relative mx-auto mt-14 grid max-w-5xl grid-cols-[1fr_1.35fr_1fr] items-end gap-3 [animation-delay:200ms] sm:mt-16 sm:gap-6">
+          <ImageSlot
+            src={images.hero.left}
+            alt={`Classrooms at ${site.name}`}
+            label="Classrooms"
+            icon={Presentation}
+            compact
+            sizes="(min-width: 1024px) 280px, 28vw"
+            className="aspect-[3/4] rounded-t-full border border-gold/25 bg-white shadow-[0_20px_40px_-24px_rgb(16_44_84/0.35)]"
+          />
+
+          <div className="relative">
+            {/* Gold outline arch behind the centre frame */}
