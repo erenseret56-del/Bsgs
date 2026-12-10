@@ -1,3 +1,22 @@
+import type { StaticImageData } from "next/image";
+import heroCampusImg from "@/assets/images/hero-campus-wide.webp";
+import heroClassroomsImg from "@/assets/images/hero-classrooms-portrait.webp";
+import heroStudentsImg from "@/assets/images/hero-students-portrait.webp";
+import introImg from "@/assets/images/intro.webp";
+import acPrimaryImg from "@/assets/images/academics-primary.webp";
+import acMiddleImg from "@/assets/images/academics-middle.webp";
+import acSecondaryImg from "@/assets/images/academics-secondary.webp";
+import faClassroomsImg from "@/assets/images/facility-classrooms.webp";
+import faScienceImg from "@/assets/images/facility-science.webp";
+import faLibraryImg from "@/assets/images/facility-library.webp";
+import faSportsImg from "@/assets/images/facility-sports.webp";
+import faComputerImg from "@/assets/images/facility-computer.webp";
+import faCampusImg from "@/assets/images/facility-campus.webp";
+import gaCampusImg from "@/assets/images/gallery-campus.webp";
+import gaClassroomsImg from "@/assets/images/gallery-classrooms.webp";
+import gaActivitiesImg from "@/assets/images/gallery-activities.webp";
+import gaEventsImg from "@/assets/images/gallery-events.webp";
+
 /**
  * Central site content & configuration.
  * Edit this file to update school details, contact information and images
@@ -11,6 +30,10 @@ export const site = {
   description:
     "Empowering young minds through quality education, strong values, creativity and a commitment to lifelong learning.",
   logo: "/assets/bsgs-logo.jpg",
+  /** Small copies of the logo (same artwork, only resized) for icons & sharing. */
+  icon: "/assets/bsgs-logo-32.png",
+  appleIcon: "/assets/bsgs-logo-192.png",
+  shareImage: "/assets/bsgs-logo-512.webp",
   // Set to the live domain once available (used for SEO metadata).
   url: "https://www.example.com",
 } as const;
