@@ -28,3 +28,18 @@ src/lib/site.ts           All editable content & configuration
 
 ## Editing content
 
+Almost everything is edited in **`src/lib/site.ts`**:
+
+- **Contact details** — fill in `contact.address`, `phone`, `email`, `officeHours`.
+- **Google Map** — paste the embed `src` URL into `contact.mapEmbedUrl`.
+- **Social links** — fill in `socials`.
+- **Photos** — copy images into `public/assets/images/` and set their paths in
+  `images` (e.g. `hero.center: "/assets/images/campus.jpg"`). Any slot left as
+  `null` shows a styled placeholder.
+- **Live domain** — set `site.url` for SEO metadata.
+
+## Before launch
+
+The enquiry form posts to `/api/enquiry`, which currently validates and logs
+submissions only. Connect it to email, a database or a CRM in
+`src/app/api/enquiry/route.ts`.
