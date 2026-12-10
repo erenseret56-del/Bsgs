@@ -56,3 +56,23 @@ export function Hero() {
       className="relative overflow-hidden bg-gradient-to-b from-beige-light from-55% to-white"
     >
       {/* Faint concentric rings behind the heading */}
+      <div aria-hidden className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2">
+        <div className="size-[56rem] rounded-full border border-gold/15" />
+        <div className="absolute inset-16 rounded-full border border-gold/10" />
+        <div className="absolute inset-32 rounded-full border border-navy/5" />
+      </div>
+
+      <div className="container-page relative pt-10 sm:pt-14 lg:pt-16">
+        {/* ---------- Text block ---------- */}
+        <div className="animate-fade-up mx-auto max-w-4xl text-center">
+          <Ribbon>A New School · Now Welcoming Enquiries</Ribbon>
+
+          <h1 id="hero-title" className="mt-6 font-serif text-navy">
+            <span className="block text-2xl font-medium text-gold-dark italic sm:text-3xl">
+              Welcome to
+            </span>
+            <span className="mt-1 block text-[2.6rem] leading-[1.02] font-semibold text-balance sm:text-6xl lg:text-7xl">
+              Bhavan Sashank Global School
+            </span>
+          </h1>
+
